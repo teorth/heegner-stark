@@ -1,0 +1,28 @@
+name = "heegnerstark"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["LandauSiegel", "Challenge", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+
+# Tau Ceti tracks Mathlib master, so Mathlib is not required directly: it comes through Tau Ceti
+# at the commit in Tau Ceti's own lake-manifest.json, and the toolchain matches Tau Ceti's.
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "0be4294580a29a23dc04f8d6dc5c80ba83a11ea5"
+
+[[lean_lib]]
+name = "LandauSiegel"
+globs = ["LandauSiegel.+"]
+# The development was written with Lean's default auto-bound implicits.
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+
+[[lean_lib]]
+name = "Challenge"
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
+
+[[lean_lib]]
+name = "Solution"
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }

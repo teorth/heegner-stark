@@ -1,0 +1,314 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "An explicit Mertens-type bound for inert primes, and the Heegner-Stark theorem"
+  description: >-
+    A Lean formalization of three results from the manuscript "The log-product
+    formula method and Landau-Siegel zeros" by Blomer, Green, Pascadi, Pratt,
+    Silberman and Tao. First, an explicit upper bound for the sum of log p / p
+    over the primes p <= N inert in a quadratic field of discriminant D, valid
+    for N >= |D|^(1/2): the sum is at most (1/2) log N + (1/4) log |D| +
+    log log N plus an explicit error term (Theorem 5.2). Second, the same bound
+    with an absolute effective constant (Theorem 5.1), the estimate which, by the
+    classical argument recalled in the manuscript, excludes Landau-Siegel zeros;
+    that deduction is not formalized here. Third, the Heegner-Stark theorem: the
+    imaginary quadratic fields of class number one are exactly those of
+    discriminant -3, -4, -7, -8, -11, -19, -43, -67, -163. The bounds are proved
+    by the log-product formula method: an auxiliary determinant over a discrete
+    triangle of lattice points, bounded above by Hadamard's inequality and below
+    through its divisibility by powers of the inert primes. Heegner-Stark follows
+    the manuscript's route through Theorem 8.2 (class number one forces
+    d < 50000), which combines Theorem 5.2 with an explicit Mertens estimate and a
+    lattice-point bound for split primes; the remaining finite range, for which
+    the manuscript sketches a hand calculation, is closed in Lean along the same
+    lines by genus theory, a sieve by inert primes up to 37 and a split-prime
+    bound, all checked by the kernel. Nothing here is claimed to be new; the formalization follows the
+    manuscript closely, with a few standard results taken from Mathlib and Tau
+    Ceti instead of being re-proved.
+  authors:
+    - "Valentin Blomer"
+    - "Ben Green"
+    - "Alexandru Pascadi"
+    - "Kyle Pratt"
+    - "Lior Silberman"
+    - "Terence Tao"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Valentin Blomer"
+    - "Ben Green"
+    - "Alexandru Pascadi"
+    - "Kyle Pratt"
+    - "Lior Silberman"
+    - "Terence Tao"
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11R29", "11R11", "11N05"]
+
+status:
+  scope: >-
+    The three results are proved in full, with no unproved step. The inert-prime
+    bounds hold for every fundamental discriminant D != 1 (positive or negative)
+    and every natural number N >= |D|^(1/2). The Heegner-Stark theorem is proved
+    for every negative fundamental discriminant, in both directions. The
+    manuscript as a whole is not formalized; see limitations.
+  # The library and Solution.lean contain no sorry. The three in the repository
+  # are the deliberate placeholders in Challenge.lean, excluded by convention.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "HeegnerStarkChallenge.inert_prime_sum_le_explicit"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "HeegnerStarkChallenge.inert_prime_sum_le"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "HeegnerStarkChallenge.heegner_stark"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+fidelity:
+  divergences: >-
+    The statements are those of the manuscript, written with Mathlib definitions
+    only. Two presentational differences: the Kronecker symbol (D/p) = -1 is
+    written out as jacobiSym D p = -1 for odd p and D = 3, 5 (mod 8) for p = 2;
+    and Mathlib's Int.IsFundamentalDiscr counts D = 1, which the manuscript's
+    definition of a fundamental discriminant excludes, so the inert-prime
+    theorems add D != 1 explicitly. "The field of
+    discriminant -d has class number one" is stated as the existence of a number
+    field K with [K : Q] = 2, discr K = -d and class number 1; for each of the nine
+    values the proof exhibits an explicit field. The proofs follow the manuscript
+    closely, with two kinds of difference. The manuscript reduces Heegner-Stark to
+    Theorem 8.2 (d < 50000) and sketches the hand calculation for the finite
+    range; that calculation is carried out here along the same lines, and every
+    residue class and table it uses is derived and checked in Lean rather than
+    taken from the manuscript. And a few
+    standard results are obtained by citing a library theorem: from Mathlib,
+    Minkowski's bound in the form of its class-number criteria; from Tau Ceti,
+    Hadamard's inequality for Gram determinants, the rings of integers and
+    discriminants of quadratic fields, and class number one for quadratic fields
+    with |disc| <= 9.
+
+# ---------------------------------------------------------------------------
+# Mathematical sources.
+#
+# Source-based: the formalization follows the manuscript below. No novelty is
+# claimed, and no literature or formalization search was performed beyond
+# checking the Tau Ceti roadmaps for existing formal work.
+# ---------------------------------------------------------------------------
+sources:
+  - title: "The log-product formula method and Landau-Siegel zeros"
+    authors:
+      - "Valentin Blomer"
+      - "Ben Green"
+      - "Alexandru Pascadi"
+      - "Kyle Pratt"
+      - "Lior Silberman"
+      - "Terence Tao"
+    type: "manuscript in preparation"
+    location: >-
+      Section 5 (Theorems 5.1 and 5.2); Section 8 (Theorem 8.2, Corollary 8.4,
+      Lemma 8.5 and the Heegner-Stark theorem)
+    relationship: formalizes
+    note: >-
+      The informal proofs this development formalizes. The manuscript is not yet
+      public; this entry will be given an identifier when it is. The authors of
+      the manuscript are the authors of this formalization. Only the results
+      listed in alignment are formalized.
+
+  - title: "Uniform exclusion of Landau-Siegel zeros"
+    authors: ["OpenAI"]
+    type: "preprint"
+    id: "https://github.com/openai/math/blob/main/preprints/Uniform-exclusion-of-Landau-Siegel-zeros-October-1-2026/paper.pdf"
+    relationship: background
+    note: >-
+      According to the manuscript, where bounds of the type of Theorem 5.1 were
+      first obtained. The manuscript's argument is based on later reworkings of
+      it (the next two entries). This formalization follows the manuscript and
+      was not worked from this preprint.
+
+  - title: "On Landau-Siegel zeros"
+    authors: ["Ben Green"]
+    type: "preprint"
+    id: "https://hexagonmath.org/2610.00311v2"
+    relationship: background
+    note: >-
+      One of the reworkings on which the manuscript's proof of Theorem 5.1 is
+      based. Not worked from directly.
+
+  - title: "An elementary proof of the non-existence of Landau-Siegel zeros"
+    authors: ["K. Barreto"]
+    type: "manuscript"
+    location: "October 2026"
+    relationship: background
+    note: >-
+      The other reworking on which the manuscript's proof of Theorem 5.1 is
+      based. Not worked from directly.
+
+  - title: "Diophantische Analysis und Modulfunktionen"
+    authors: ["Kurt Heegner"]
+    type: "article"
+    id: "doi:10.1007/BF01174749"
+    location: "Math. Z. 56 (1952), 227-253"
+    relationship: background
+    note: >-
+      The first solution of the class number one problem. Used only to fix the
+      statement of the Heegner-Stark theorem; the proof formalized here is the
+      manuscript's, not Heegner's.
+
+  - title: "A complete determination of the complex quadratic fields of class-number one"
+    authors: ["H. M. Stark"]
+    type: "article"
+    id: "doi:10.1307/mmj/1028999653"
+    location: "Michigan Math. J. 14 (1967), 1-27"
+    relationship: background
+    note: "Stark's proof of the theorem. Background for the statement only."
+
+  - title: "On the \"gap\" in a theorem of Heegner"
+    authors: ["H. M. Stark"]
+    type: "article"
+    id: "doi:10.1016/0022-314X(69)90023-7"
+    location: "J. Number Theory 1 (1969), 16-27"
+    relationship: background
+    note: "Cited by the manuscript in its account of the history. Background only."
+
+  - title: "Linear forms in the logarithms of algebraic numbers. I"
+    authors: ["Alan Baker"]
+    type: "article"
+    id: "doi:10.1112/S0025579300003971"
+    location: "Mathematika 13 (1966), 204-216"
+    relationship: background
+    note: "Baker's independent route to the class number one theorem. Background only."
+
+# ---------------------------------------------------------------------------
+# How this was produced.
+# ---------------------------------------------------------------------------
+automation:
+  methods:
+    - method: agent
+      framework: "SAIR Open Math Model OS"
+      role: >-
+        Generated the initial Lean development from the manuscript: the
+        formalization of Theorems 5.1 and 5.2, Theorem 8.2 and its inputs, and
+        the finite computation completing the Heegner-Stark theorem. The models
+        used within the framework are not recorded here.
+    - method: agent
+      models: ["Claude Opus 5.5 (Anthropic)"]
+      framework: "Claude Code"
+      role: >-
+        Refactored the initial development for submission to Palomar, under the
+        direction of Terence Tao: ported it to current Mathlib and to Mathlib's
+        module system; replaced a copied fragment of Tau Ceti with a pinned Tau
+        Ceti dependency; replaced the development's own proofs of a few standard
+        results (rings of integers and discriminants of quadratic fields, class
+        number one for |disc| <= 9) with calls to Tau Ceti theorems; removed
+        unused code and internal notes; and wrote Challenge.lean, the bridging
+        proofs in Solution.lean, the README and this file.
+
+review:
+  status: author-verified
+  reviewers:
+    - "Terence Tao"
+    - "Claude Opus 5.5 (Anthropic)"
+  notes: >-
+    Terence Tao, one of the authors, reviewed the statements in Challenge.lean
+    against the manuscript. Claude checked the same statements against the
+    manuscript and checked the Comparator guarantees locally: identical types
+    under pp.all for Challenge.lean and Solution.lean, and only the axioms
+    propext, Classical.choice and Quot.sound. The proofs are checked by Lean;
+    the library source has not been read line by line by a human reviewer, and
+    no review independent of the authors has been performed.
+
+# ---------------------------------------------------------------------------
+# Limitations, stated so that a reader can calibrate the claim.
+# ---------------------------------------------------------------------------
+known_gaps: []
+
+limitations:
+  - >-
+    This is not a formalization of the whole manuscript. Only Theorems 5.1 and
+    5.2, the Heegner-Stark theorem, and the intermediate results their proofs
+    need (Theorem 8.2, Corollary 8.4, Lemma 8.5) are formalized. The manuscript's
+    other applications of the log-product formula method are not.
+  - >-
+    No statement about zeros of L-functions is proved. Theorem 5.1 is the
+    estimate from which the manuscript deduces the exclusion of Landau-Siegel
+    zeros (its Appendix B), but that deduction is not formalized.
+  - >-
+    No novelty is claimed, and no literature or formalization search was
+    performed beyond the Tau Ceti roadmaps, whose Imaginary Quadratic Class
+    Numbers roadmap lists the Heegner-Stark classification as a target.
+  - >-
+    The Heegner-Stark proof has a computational component: a sieve over residue
+    classes modulo 840 by inertness at the primes up to 37, Kronecker-symbol
+    tables and primality checks. All of it is checked by the Lean kernel through
+    decide and norm_num; native_decide is not used, and no data is generated
+    outside Lean.
+  - >-
+    The compared theorems depend on propext, Classical.choice and Quot.sound
+    only. Challenge.lean states the results with one deliberate sorry each, by
+    the Comparator convention; Solution.lean and the library contain no sorry.
+
+# ---------------------------------------------------------------------------
+# How the manuscript's statements correspond to Lean declarations.
+# ---------------------------------------------------------------------------
+alignment:
+  namespace: "LandauSiegel"
+  statements:
+    - source: "Theorem 5.2 (siegel-explicit): the explicit inert-prime bound"
+      lean: "HeegnerStarkChallenge.inert_prime_sum_le_explicit"
+      module: "Challenge (statement), Solution (proof)"
+      status: proved
+      note: "Derived in Solution.lean from LandauSiegel.Theorem5_2.theorem_5_2."
+
+    - source: "Theorem 5.1 (thm:landau): the inert-prime bound with an absolute constant"
+      lean: "HeegnerStarkChallenge.inert_prime_sum_le"
+      module: "Challenge (statement), Solution (proof)"
+      status: proved
+      note: >-
+        Derived in Solution.lean from LandauSiegel.Theorem5_2.theorem_5_1, which
+        follows from Theorem 5.2 as in the manuscript.
+
+    - source: "Corollary 8.4 (mxy-cor): m(x) - m(y) <= 2 for 50 <= x <= y"
+      lean: "LandauSiegel.Theorem8_2.corollary_8_4"
+      module: "LandauSiegel.Theorem8_2"
+      status: proved
+
+    - source: "Lemma 8.5 (split-prime-upper-alt): the split-prime bound under class number one"
+      lean: "LandauSiegel.Theorem8_2.proposition_8_5"
+      module: "LandauSiegel.Theorem8_2"
+      status: proved
+      note: "Proved in LandauSiegel.Prop85.Complete."
+
+    - source: "Theorem 8.2 (tenth): class number one forces d < 50000"
+      lean: "LandauSiegel.Theorem8_2.tenth"
+      module: "LandauSiegel.Theorem8_2"
+      status: proved
+
+    - source: "The finite range d < 50000, sketched as a hand calculation in the History subsection of Section 8"
+      lean: "LandauSiegel.Sieve.tenth_le_163"
+      module: "LandauSiegel.Sieve.Final"
+      status: extends-source
+      note: >-
+        Class number one forces d <= 163, from Theorem 8.2, genus theory
+        (LandauSiegel.Theorem8_2.genus_theory) and the sieve by inert primes.
+
+    - source: "The Heegner-Stark theorem (stark)"
+      lean: "HeegnerStarkChallenge.heegner_stark"
+      module: "Challenge (statement), Solution (proof)"
+      status: proved
+      note: "Derived in Solution.lean from LandauSiegel.Theorem8_2.classification_unconditional."
